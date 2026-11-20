@@ -6,8 +6,6 @@
   const navToggle = document.getElementById('navToggle');
   const themeToggle = document.getElementById('themeToggle');
   const heroPanel = document.getElementById('heroPanel');
-  const form = document.getElementById('contactForm');
-  const formSuccess = document.getElementById('formSuccess');
   const yearEl = document.getElementById('year');
 
   if (yearEl) {
@@ -133,24 +131,6 @@
     });
     heroPanel.addEventListener('mouseleave', () => {
       heroPanel.style.transform = 'perspective(900px) rotateX(0) rotateY(0)';
-    });
-  }
-
-  if (form && formSuccess) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const subjectInput = form.subject ? form.subject.value.trim() : '';
-      const message = form.message.value.trim();
-      if (!name || !email || !message || !subjectInput) return;
-
-      const subject = encodeURIComponent(subjectInput || 'Portfolio Contact');
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\n${message}`
-      );
-      window.location.href = `mailto:undftd324@gmail.com?subject=${subject}&body=${body}`;
-      formSuccess.textContent = 'Draft opened in your email client.';
     });
   }
 
